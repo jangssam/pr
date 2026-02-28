@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI × 업무 생산성 전문가</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #5B8DEF;
+      --primary-dark: #3A6FD8;
+      --primary-light: #E8EFFD;
+      --accent: #FF7B54;
+      --bg: #FFFFFF;
+      --surface: #F5F7FF;
+      --text-main: #1A1F36;
+      --text-sub: #5A6072;
+      --text-light: #9AA0B4;
+      --border: #E4E8F5;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(91, 141, 239, 0.12);
+      --shadow-hover: 0 8px 30px rgba(91, 141, 239, 0.22);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page-wrap {
+      width: 100%;
+      max-width: 480px;
+      overflow-x: hidden;
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      background: linear-gradient(160deg, #EEF3FD 0%, #FFFFFF 60%);
+      padding: 60px 28px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -60px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(91,141,239,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -40px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255,123,84,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #A8C4F8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 36px;
+      box-shadow: 0 6px 24px rgba(91, 141, 239, 0.30);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 14px;
+    }
+
+    .hero-name {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero-name span {
+      color: var(--primary);
+    }
+
+    .hero-tagline {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-sub);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 100px;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(91, 141, 239, 0.35);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .hero-cta:hover,
+    .hero-cta:active {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(91, 141, 239, 0.40);
+    }
+
+    /* ─── Section base ─── */
+    section {
+      padding: 48px 24px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.35;
+      margin-bottom: 16px;
+    }
+
+    /* ─── Overview ─── */
+    .overview {
+      background: var(--surface);
+    }
+
+    .overview-quote {
+      background: #fff;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 20px 20px 20px 24px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.75;
+      box-shadow: var(--shadow);
+    }
+
+    .overview-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px 12px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(91, 141, 239, 0.08);
+    }
+
+    .stat-number {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .stat-desc {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* ─── Topics ─── */
+    .topics {
+      background: #fff;
+    }
+
+    .topics-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .topic-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      border: 1.5px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      cursor: default;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary);
+    }
+
+    .topic-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .icon-blue  { background: #E8EFFD; }
+    .icon-green { background: #E6F7F0; }
+    .icon-orange { background: #FFF0EB; }
+
+    .topic-number {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .topic-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .topic-sub {
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .topic-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+
+    .topic-tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-top: 12px;
+    }
+
+    .icon-green + .topic-number ~ .topic-tag {
+      background: #E6F7F0;
+      color: #1E8C5C;
+    }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      background: linear-gradient(135deg, #5B8DEF 0%, #7BA7F5 100%);
+      text-align: center;
+      padding: 56px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 180px;
+      height: 180px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+    }
+
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      left: -30px;
+      width: 140px;
+      height: 140px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+    }
+
+    .cta-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 10px;
+    }
+
+    .cta-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .cta-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.65;
+      margin-bottom: 32px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: #fff;
+      color: var(--primary-dark);
+      font-size: 16px;
+      font-weight: 800;
+      padding: 16px 36px;
+      border-radius: 100px;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-btn:hover,
+    .cta-btn:active {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 32px rgba(0,0,0,0.20);
+    }
+
+    .cta-note {
+      font-size: 12px;
+      color: rgba(255,255,255,0.60);
+      margin-top: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      background: var(--text-main);
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 12.5px;
+      line-height: 1.75;
+    }
+
+    footer strong {
+      color: rgba(255,255,255,0.90);
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    footer a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #fff;
+    }
+
+    /* ─── Fade-in animation ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-up:nth-child(2) { transition-delay: 0.08s; }
+    .fade-up:nth-child(3) { transition-delay: 0.16s; }
+    .fade-up:nth-child(4) { transition-delay: 0.24s; }
+
+    /* ─── Divider ─── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-avatar">🤖</div>
+      <div class="hero-badge">AI × 업무 생산성 전문가</div>
+      <h1 class="hero-name">AI와 함께<br /><span>일 잘하는 법</span></h1>
+      <p class="hero-tagline">실무에 바로 쓰는 AI 협업법으로<br />당신의 업무를 한 단계 업그레이드하세요.</p>
+      <a href="https://forms.gle/PWNWHk3VHkojwTJf8" target="_blank" rel="noopener" class="hero-cta">☕ 커피챗 신청하기</a>
+    </section>
+
+    <!-- Overview -->
+    <section class="overview">
+      <p class="section-label">About</p>
+      <h2 class="section-title">AI가 어렵게만<br />느껴지시나요?</h2>
+      <div class="overview-quote fade-up">
+        AI 활용이 막막한 직장인에게 <strong>실무에 바로 적용 가능한 AI 협업 방법</strong>을 활용하여 업무 생산성을 극대화하고, 창의적인 일에 집중하는 즐거움을 제공합니다.
+      </div>
+      <div class="overview-stats fade-up">
+        <div class="stat-card">
+          <div class="stat-number">3x</div>
+          <div class="stat-desc">업무 속도<br />향상</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">No-<br />code</div>
+          <div class="stat-desc">코딩 없이<br />자동화</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">실전</div>
+          <div class="stat-desc">바로 쓰는<br />AI 팁</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Topics -->
+    <section class="topics">
+      <p class="section-label">Content</p>
+      <h2 class="section-title">이런 내용을<br />다룹니다</h2>
+
+      <div class="topics-grid">
+
+        <div class="topic-card fade-up">
+          <div class="topic-icon icon-blue">🚀</div>
+          <p class="topic-number">TOPIC 01</p>
+          <h3 class="topic-title">AI 워크 스마트</h3>
+          <p class="topic-sub">실전 AI 활용법 &amp; 성공 사례</p>
+          <p class="topic-desc">ChatGPT, Copilot 등 AI 툴을 업무에 즉시 적용하는 방법과 실제 직장인들의 성공 사례를 공유합니다.</p>
+          <span class="topic-tag">#AI활용 #생산성</span>
+        </div>
+
+        <div class="topic-card fade-up">
+          <div class="topic-icon icon-green">⚙️</div>
+          <p class="topic-number">TOPIC 02</p>
+          <h3 class="topic-title">AI 동료 만들기</h3>
+          <p class="topic-sub">No-code / Low-code 업무 자동화</p>
+          <p class="topic-desc">Make, Zapier, n8n 같은 노코드 툴로 반복 업무를 자동화하고, AI를 나만의 업무 파트너로 만드는 방법을 알려드립니다.</p>
+          <span class="topic-tag" style="background:#E6F7F0;color:#1E8C5C;">#자동화 #노코드</span>
+        </div>
+
+        <div class="topic-card fade-up">
+          <div class="topic-icon icon-orange">📊</div>
+          <p class="topic-number">TOPIC 03</p>
+          <h3 class="topic-title">AI로 데이터 인사이트 발견</h3>
+          <p class="topic-sub">데이터 분석 &amp; 시각화</p>
+          <p class="topic-desc">AI를 활용해 엑셀·CSV 데이터를 분석하고, 보고서와 대시보드를 빠르게 만드는 실무 스킬을 소개합니다.</p>
+          <span class="topic-tag" style="background:#FFF0EB;color:#D95A28;">#데이터분석 #시각화</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="cta">
+      <p class="cta-eyebrow">COFFEE CHAT</p>
+      <h2 class="cta-title">AI 업무 활용,<br />함께 이야기해요!</h2>
+      <p class="cta-desc">AI 도입이 고민되거나, 업무 자동화에<br />관심 있다면 편하게 대화 나눠요 ☕</p>
+      <a href="https://forms.gle/PWNWHk3VHkojwTJf8" target="_blank" rel="noopener" class="cta-btn">☕ 커피챗 신청하기</a>
+      <p class="cta-note">구글 폼으로 연결됩니다 · 무료 · 30분</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <strong>AI × 업무 생산성 전문가</strong>
+      실무에 바로 쓰는 AI 협업법<br />
+      © 2026 All rights reserved.
+    </footer>
+
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
